@@ -8,6 +8,10 @@ JOBS="${JOBS:-3}"
 BUILD_ROOT="${BUILD_ROOT:-$HOME/.cache/custom-telegram-build}"
 mkdir -p "$BUILD_ROOT"
 
+# Сборка ставит SDK и саму программу в пользовательскую установку,
+# поэтому нужен пользовательский remote flathub (без sudo).
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
 if ! flatpak info --user org.flatpak.Builder >/dev/null 2>&1 \
    && ! flatpak info --system org.flatpak.Builder >/dev/null 2>&1; then
   flatpak install --user -y --noninteractive flathub org.flatpak.Builder
