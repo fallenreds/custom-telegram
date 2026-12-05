@@ -36,8 +36,10 @@ public:
 		std::unique_ptr<Account> account;
 	};
 
-	static constexpr auto kMaxAccounts = 3;
-	static constexpr auto kPremiumMaxAccounts = 6;
+	// Custom build: account limit raised from 3 (6 with Premium) to 100.
+	// Both constants are equal, so Premium no longer changes the limit.
+	static constexpr auto kMaxAccounts = 100;
+	static constexpr auto kPremiumMaxAccounts = 100;
 
 	explicit Domain(const QString &dataName);
 	~Domain();
