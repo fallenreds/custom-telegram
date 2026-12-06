@@ -17,8 +17,10 @@ if ! flatpak info --user org.flatpak.Builder >/dev/null 2>&1 \
   flatpak install --user -y --noninteractive flathub org.flatpak.Builder
 fi
 
+# --disable-rofiles-fuse: Qt ставит qtpaths и qtpaths6 жёсткой ссылкой, а
+# rofiles-fuse не даёт strip менять такие файлы («Read-only file system»).
 nice -n 10 flatpak run org.flatpak.Builder \
-  --user --install --force-clean --ccache \
+  --user --install --force-clean --ccache --disable-rofiles-fuse \
   --install-deps-from=flathub \
   --jobs="$JOBS" \
   --state-dir="$BUILD_ROOT/state" \

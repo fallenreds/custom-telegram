@@ -297,6 +297,10 @@ modules:
   - name: tg_owt
     buildsystem: cmake-ninja
     builddir: true
+    # -g0: без отладочной информации, меньше ОЗУ и времени на сборку.
+    build-options:
+      cflags: -g0
+      cxxflags: -g0
     sources:
       - type: git
         url: https://github.com/desktop-app/tg_owt.git
@@ -535,8 +539,8 @@ modules:
     buildsystem: cmake-ninja
     builddir: true
     build-options:
-      cflags: -fpch-preprocess
-      cxxflags: -fpch-preprocess
+      cflags: -fpch-preprocess -g0
+      cxxflags: -fpch-preprocess -g0
       env:
         CCACHE_SLOPPINESS: pch_defines,time_macros
         CARGO_HOME: /run/build/tdesktop/cargo

@@ -14,8 +14,8 @@
 JOBS=6 ./custom/build.sh     # быстрее, если хватает ОЗУ (~2 ГБ на поток)
 ```
 
-Нужно: `flatpak`, ~40 ГБ свободного места (кэш — `~/.cache/custom-telegram-build`,
-после установки его можно удалить). Первая сборка компилирует Qt и WebRTC; повторные
+Нужно: `flatpak`, ~40 ГБ свободного места (кэш — `~/.cache/custom-telegram-build`;
+не удалять: без него следующая сборка снова пойдёт с нуля). Первая сборка компилирует Qt и WebRTC; повторные
 быстрее за счёт ccache.
 
 Запуск: `flatpak run io.github.fallenreds.CustomTelegram` или «Custom Telegram» в меню.
